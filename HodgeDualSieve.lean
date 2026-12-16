@@ -14,6 +14,6 @@ def acceptsCoarseGraining (α : ResidualClass Unit) : Prop := True
 /-- Irreducible remainder. -/
 def irreducibleRemainder : Prop := True
 
-theorem sieve_soundness : acceptsCoarseGraining () → True := by trivial
+theorem sieve_soundness : acceptsCoarseGraining () → True := fun _ => trivial
 
 end HodgeDualSieve

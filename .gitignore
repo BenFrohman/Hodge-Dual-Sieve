@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.ilean
+paper/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+build.log
+axioms.txt

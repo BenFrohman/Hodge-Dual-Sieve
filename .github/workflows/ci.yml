@@ -2,31 +2,82 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    name: Build Lean project
+  lean:
+    name: Lean build, sorry scan and axiom audit
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Install elan
-        uses: leanprover/lean-action@v1
-        with:
-          lean-toolchain: leanprover/lean4:v4.22.0
-
-      - name: Build with Lake
-        run: lake build
-
-      - name: Check for sorries
+      - name: Install elan (toolchain from lean-toolchain)
         run: |
-          if grep -r "sorry" --include="*.lean" .; then
-            echo "Found sorry in Lean files"
-            exit 1
-          else
-            echo "No sorries found"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show pinned toolchain and manifest
+        run: |
+          cat lean-toolchain
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake --version
+          test -f lake-manifest.json
+          cat lake-manifest.json
+
+      - name: Fetch Mathlib cache (dependencies pinned by lake-manifest.json)
+        run: lake exe cache get
+
+      - name: Build
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+
+      - name: Report build job count
+        run: |
+          grep -E "Build completed successfully" build.log
+          grep -oE "\[[0-9]+/[0-9]+\]" build.log | tail -n 1
+
+      - name: Fail on sorry in the build log
+        run: |
+          if grep -nE "declaration uses .sorry.|sorryAx" build.log; then
+            echo "sorry detected in build log"; exit 1
           fi
+          echo "BUILD LOG SCAN PASS: no sorry reported by the compiler"
+
+      - name: Scan tracked Lean sources for sorry/admit/native_decide/axiom
+        run: python3 scripts/check_no_sorry.py
+
+      - name: Axiom audit (standard axioms only)
+        run: |
+          set -o pipefail
+          lake env lean scripts/AxiomAudit.lean 2>&1 | tee axioms.txt
+          grep -q "AXIOM AUDIT PASS" axioms.txt
+
+  paper:
+    name: LaTeX paper build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build paper/dual_sieve_hodge.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: dual_sieve_hodge.tex
+          working_directory: paper
+
+      - name: Check PDF produced
+        run: |
+          test -s paper/dual_sieve_hodge.pdf
+          ls -l paper/dual_sieve_hodge.pdf
+          echo "LATEX BUILD PASS"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dual_sieve_hodge-pdf
+          path: paper/dual_sieve_hodge.pdf
