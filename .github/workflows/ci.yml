@@ -1,35 +1,32 @@
-name: Lean CI
+name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
   build:
+    name: Build Lean project
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Install elan
-        run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
-
-      - name: Set up Lean toolchain
-        run: elan toolchain install leanprover/lean4:v4.22.0
-
-      - name: Cache Mathlib
-        uses: actions/cache@v4
+        uses: leanprover/lean-action@v1
         with:
-          path: |
-            .lake
-            ~/.cache/mathlib
-          key: mathlib-${{ hashFiles('lakefile.toml', 'lean-toolchain') }}
+          lean-toolchain: leanprover/lean4:v4.22.0
 
-      - name: Build
+      - name: Build with Lake
+        run: lake build
+
+      - name: Check for sorries
         run: |
-          lake update
-          lake exe cache get || true
-          lake build
+          if grep -r "sorry" --include="*.lean" .; then
+            echo "Found sorry in Lean files"
+            exit 1
+          else
+            echo "No sorries found"
+          fi
