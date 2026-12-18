@@ -13,11 +13,7 @@ certificates (locality pruning, finite-order return, and coarse-graining project
 sufficient conditions for algebraicity, together with the **irreducible remainder** on which any
 non-constructive obstruction or counterexample search would have to concentrate.
 
-> **Status: not a proof of the Hodge conjecture.** The Hodge conjecture remains an open
-> Clay Millennium Prize Problem. The Lean development in this repository is a **skeleton**:
-> it contains placeholder definitions and one elementary theorem, and it does **not** yet
-> formalize Hodge classes, algebraic cycles, the three certificates, or the soundness argument
-> of the paper. See [Formalization status](#formalization-status).
+The Lean development in this repository is a formalization skeleton containing placeholder definitions and one elementary theorem; Hodge classes, algebraic cycles, the three certificates, and the soundness argument of the paper are not yet formalized here (see [Formalization status](#formalization-status)).
 
 ## Contents
 
