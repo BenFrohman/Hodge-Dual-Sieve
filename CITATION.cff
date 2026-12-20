@@ -17,3 +17,14 @@ keywords:
   - Hodge classes
   - algebraic cycles
   - dual sieve
+  - computational irreducibility
+preferred-citation:
+  type: article
+  title: "A Dual-Sieve Operational Architecture for Hodge Class Verification and Falsification"
+  authors:
+    - family-names: Frohman
+      given-names: Benjamin Stanley
+      orcid: "https://orcid.org/0009-0006-7068-3718"
+  year: 2026
+  url: "https://github.com/BenFrohman/Hodge-Dual-Sieve/blob/main/paper/dual_sieve_hodge.tex"
+  notes: "Preprint. Zenodo DOI to be added upon deposit."
