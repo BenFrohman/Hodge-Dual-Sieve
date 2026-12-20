@@ -23,6 +23,9 @@ The Lean development in this repository is a formalization skeleton containing p
 | [`HodgeDualSieve.lean`](HodgeDualSieve.lean) | Lean 4 formalization skeleton (library `HodgeDualSieve`) |
 | [`scripts/AxiomAudit.lean`](scripts/AxiomAudit.lean) | Whole-library axiom audit used by CI |
 | [`scripts/check_no_sorry.py`](scripts/check_no_sorry.py) | Source scan for `sorry`, `admit`, `native_decide`, `sorryAx` and `axiom` declarations |
+| [`paper/references.bib`](paper/references.bib) | BibTeX bibliography file |
+| [`scripts/citation_check.py`](scripts/citation_check.py) | Citation metadata generator and checker (`CITATION.cff`, README citation section, bibliography and citation density) |
+| [`.github/workflows/citation-check.yml`](.github/workflows/citation-check.yml) | GitHub Actions workflow running `cffconvert --validate` and `scripts/citation_check.py --check` |
 | [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json), [`lean-toolchain`](lean-toolchain) | Build configuration; Lean `v4.22.0`, Mathlib `v4.22.0` pinned by manifest |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | GitHub Actions CI |
 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`CONTRIBUTING.md`](CONTRIBUTING.md) | Licensing and contribution notes |
@@ -101,6 +104,39 @@ On every push and pull request to `main`, [`.github/workflows/ci.yml`](.github/w
 - audits the axioms of every declaration in the `HodgeDualSieve` library and fails on anything
   other than `propext`, `Classical.choice` and `Quot.sound`;
 - compiles `paper/dual_sieve_hodge.tex` and fails on LaTeX errors.
+
+## Citation
+
+If you use this repository or its preprint, please cite it. Citation metadata is provided in
+[`CITATION.cff`](CITATION.cff); GitHub shows a **Cite this repository** button in the repository
+sidebar, generated from that file, with APA and BibTeX formats.
+
+```bibtex
+@software{frohman2026_hodge_dual_sieve,
+  author  = {Frohman, Benjamin Stanley},
+  title   = {Hodge-Dual-Sieve: A Dual-Sieve Operational Architecture for Hodge Class Verification and Falsification},
+  year    = {2026},
+  url     = {https://github.com/BenFrohman/Hodge-Dual-Sieve},
+  note    = {ORCID: 0009-0006-7068-3718. License: Apache-2.0}
+}
+
+@unpublished{frohman2026_dual_sieve_preprint,
+  author = {Frohman, Benjamin Stanley},
+  title  = {A Dual-Sieve Operational Architecture for Hodge Class Verification and Falsification},
+  year   = {2026},
+  note   = {Preprint, https://github.com/BenFrohman/Hodge-Dual-Sieve/blob/main/paper/dual_sieve_hodge.tex. ORCID: 0009-0006-7068-3718}
+}
+```
+
+Zenodo DOI: draft staged with Zenodo Depositor (link to be added upon publication).
+
+Citation metadata, the README citation section and the paper bibliography are checked on every push
+and pull request by [`.github/workflows/citation-check.yml`](.github/workflows/citation-check.yml).
+To run the same checks locally:
+
+```bash
+python3 scripts/citation_check.py --check
+```
 
 ## License
 
