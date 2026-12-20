@@ -26,6 +26,9 @@ The Lean development in this repository is a formalization skeleton containing p
 | [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json), [`lean-toolchain`](lean-toolchain) | Build configuration; Lean `v4.22.0`, Mathlib `v4.22.0` pinned by manifest |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | GitHub Actions CI |
 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`CONTRIBUTING.md`](CONTRIBUTING.md) | Licensing and contribution notes |
+| [`AUTHORS.md`](AUTHORS.md) | Author and maintainer |
+| [`CITATION.cff`](CITATION.cff) | Citation metadata (Citation File Format 1.2.0) |
+| [`SECURITY.md`](SECURITY.md) | Security and vulnerability reporting policy |
 
 ## Architecture overview
 
