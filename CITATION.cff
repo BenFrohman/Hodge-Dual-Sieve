@@ -4,6 +4,9 @@ title: "Hodge-Dual-Sieve: A Dual-Sieve Operational Architecture for Hodge Class 
 type: software
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/Hodge-Dual-Sieve"
+version: "1.0.0"
+doi: "10.5281/zenodo.25437286"
+date-released: "2026-12-24"
 url: "https://github.com/BenFrohman/Hodge-Dual-Sieve"
 authors:
   - family-names: Frohman
@@ -27,4 +30,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0006-7068-3718"
   year: 2026
   url: "https://github.com/BenFrohman/Hodge-Dual-Sieve/blob/main/paper/dual_sieve_hodge.tex"
-  notes: "Preprint. Zenodo DOI to be added upon deposit."
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25437286"
+  date-released: "2026-12-24"

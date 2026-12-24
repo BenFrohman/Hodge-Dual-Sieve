@@ -1,0 +1,490 @@
+{
+  "repository": "BenFrohman/Hodge-Dual-Sieve",
+  "version": "1.0.0",
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "paper": {
+    "path": "paper/dual_sieve_hodge.tex",
+    "sha256": "494f49f8df98b9a63620647110cd9c0da7eabcb07e6db6b25de3197dcc38f1dd"
+  },
+  "semantics": {
+    "path": "HodgeDualSieve/Semantics.lean",
+    "sha256": "22a7b7d6fc5bcbc263e4bbee707cd13d7ea33612bfb550d580da154580703a38"
+  },
+  "transcriptionRegionSha256": "661c9f36ec458a011cb37e563ba2d9eb04f7510021a5de200eb80dc00b0b199f",
+  "lock": {
+    "status": "locked",
+    "locked_by": "Benjamin Stanley Frohman",
+    "locked_on": "2026-12-24",
+    "note": "Each paper_claim is an independent transcription of the statement printed in the paper; each intended_correspondence is proved in both directions; each public theorem is obtained via intended_correspondence.mp. The locked statements concern the classifier logic of the dual-sieve architecture on abstract residual candidate systems and finite combinatorial instances; they neither prove nor disprove the Hodge conjecture."
+  },
+  "entries": [
+    {
+      "id": "sieveA_soundness",
+      "leanTheorem": "HodgeDualSieve.sieveA_soundness",
+      "publicTheorem": "HodgeDualSieve.Semantics.sieveA_soundness_locked",
+      "paperLabel": "thm:sieveA",
+      "quotes": [
+        "Let $S$ be a residual candidate system and let $\\alpha$ be a candidate class. If Sieve~A accepts $\\alpha$, then $\\alpha$ is algebraic."
+      ],
+      "paperClaimSha256": "7353ad94a237f418a418103110a5646375af29be19a6c99e9fbecf880ae5dd6a",
+      "formalClaimSha256": "685b382e433e5344d35a4932e08a679d765aee50fe85c8cce4c687a753de222c",
+      "correspondenceSha256": "07714d1257a1015297f3fd0f02f052cf68832cdaeeb2b1b8513f2782060fb848",
+      "publicTheoremSha256": "41f7c420940aae167247fcaed71bfbf6dab1f501556d49b586394e0fa78389d0"
+    },
+    {
+      "id": "sieveB_soundness",
+      "leanTheorem": "HodgeDualSieve.sieveB_soundness",
+      "publicTheorem": "HodgeDualSieve.Semantics.sieveB_soundness_locked",
+      "paperLabel": "thm:sieveB",
+      "quotes": [
+        "Let $S$ be a residual candidate system and let $\\alpha$ be a candidate class. If Sieve~B obstructs $\\alpha$, then $\\alpha$ is not algebraic."
+      ],
+      "paperClaimSha256": "79c6ddd12669d4a354c4e3a7742db8f5414a12bc2b2fbf3f022a3cb1dce4630e",
+      "formalClaimSha256": "5c200c6e612add59cc86c2073b08360b8e3bc548fbd118ed2a99333b57f61efe",
+      "correspondenceSha256": "1171bb5abfa03682e0c2eaeb0a425d944787341713f5ea86f89e30994102de5a",
+      "publicTheoremSha256": "3e9b751ba28d14c00b58b8c55c19191e143a6e2a425502390ada1805fd91a207"
+    },
+    {
+      "id": "sieveA_sieveB_compatible",
+      "leanTheorem": "HodgeDualSieve.sieveA_sieveB_compatible",
+      "publicTheorem": "HodgeDualSieve.Semantics.sieveA_sieveB_compatible_locked",
+      "paperLabel": "thm:compat",
+      "quotes": [
+        "In every residual candidate system, Sieve~A and Sieve~B are compatible: no candidate class is both accepted by Sieve~A and obstructed by Sieve~B."
+      ],
+      "paperClaimSha256": "3c6735b54cc5b69de46762f5e01390a31bdf58a9d7b603f5a769f64ddee2917c",
+      "formalClaimSha256": "434f9f2dd54faf798b70748a7da901f1b3b2f6f47401fbbf63b0cadb486749c0",
+      "correspondenceSha256": "0cd6189fcdc8f5fd282ba38e3729884b9f045d156301e748efcc4fc9ffa3e429",
+      "publicTheoremSha256": "32a594b263fbaafa89f0187760980b02964c029cb78de97a11653c8848d88900"
+    },
+    {
+      "id": "witness_excludes_obstruction",
+      "leanTheorem": "HodgeDualSieve.witness_excludes_obstruction",
+      "publicTheorem": "HodgeDualSieve.Semantics.witness_excludes_obstruction_locked",
+      "paperLabel": "thm:excl",
+      "quotes": [
+        "Let $S$ be a residual candidate system and let $\\alpha$ be a candidate class. If Sieve~A accepts $\\alpha$, then Sieve~B does not obstruct $\\alpha$."
+      ],
+      "paperClaimSha256": "b73cc0089ea64f26102917c07a27d99389935103327faa94f01d3ba0962bac95",
+      "formalClaimSha256": "d177ad1bc2af6fd2526faf1130085c85b14d8b5a783905620ef4d82ddb39f3b3",
+      "correspondenceSha256": "927769715ef276c596288383e4a82a3f1aa267cb2702396eb805a0762958aab8",
+      "publicTheoremSha256": "d9ea144fff981326b44eec294053b7605654cfb905d9bce2d557e99115b0ad9c"
+    },
+    {
+      "id": "no_witness_and_obstruction",
+      "leanTheorem": "HodgeDualSieve.no_witness_and_obstruction",
+      "publicTheorem": "HodgeDualSieve.Semantics.no_witness_and_obstruction_locked",
+      "paperLabel": "thm:noncontra",
+      "quotes": [
+        "For every residual candidate system, there is no candidate class that is both accepted by Sieve~A and obstructed by Sieve~B."
+      ],
+      "paperClaimSha256": "8da7555debf4b7eec76f75107cf24046957903d83a2ce1dba6d7f29bd2058b09",
+      "formalClaimSha256": "e1dbe4f852abf7cca0ef781a3952cf07b9c272207c3801b51bb05e3ffddb3f08",
+      "correspondenceSha256": "d4a0ed686ee648c0f08d574e44c529f4fc808a7a0b8390e71936314af8148493",
+      "publicTheoremSha256": "0bac6e4c46e776ba3290229e6a06fd20d262194e75d07b057a4c6adf59ef622c"
+    },
+    {
+      "id": "classify_eq_verified_iff",
+      "leanTheorem": "HodgeDualSieve.classify_eq_verified_iff",
+      "publicTheorem": "HodgeDualSieve.Semantics.classify_eq_verified_iff_locked",
+      "paperLabel": "thm:cv",
+      "quotes": [
+        "The classifier returns verified on a candidate if and only if the candidate is verified."
+      ],
+      "paperClaimSha256": "53a66e1dd2914fcf47cafc717cae4b8412f05aed3452676a0dbe9f8bb3020129",
+      "formalClaimSha256": "a623fc5d272b644093e4e3b9c10fe59937a025828d46d2a483111f4a62905763",
+      "correspondenceSha256": "5d3f29b31e9f581127b0d4edf3ccf2f3591795561b50008762042174caec1c96",
+      "publicTheoremSha256": "631b68e985e7e0c9c199b4dea9347e5df958fe816a4785bc70b7451c55fae9da"
+    },
+    {
+      "id": "classify_eq_falsified_iff",
+      "leanTheorem": "HodgeDualSieve.classify_eq_falsified_iff",
+      "publicTheorem": "HodgeDualSieve.Semantics.classify_eq_falsified_iff_locked",
+      "paperLabel": "thm:cf",
+      "quotes": [
+        "The classifier returns falsified on a candidate if and only if the candidate is falsified."
+      ],
+      "paperClaimSha256": "078df0e5b3a9949aa2e9f8476b65000a5239f50370632d6d74ac729ae682394a",
+      "formalClaimSha256": "0c44a157a6381f9bdc860a75735117a68f4a71d960f7aed420e140f64448009b",
+      "correspondenceSha256": "7fff9aaa4d074e390a97d3ce9fd75385c6cbc5c45abc8da3d135a555f79b1188",
+      "publicTheoremSha256": "95bac736d22196b527ae9400495e4136658c82279f2276bb09f66b28136f1201"
+    },
+    {
+      "id": "classify_eq_residual_iff",
+      "leanTheorem": "HodgeDualSieve.classify_eq_residual_iff",
+      "publicTheorem": "HodgeDualSieve.Semantics.classify_eq_residual_iff_locked",
+      "paperLabel": "thm:cr",
+      "quotes": [
+        "The classifier returns residual on a candidate if and only if the candidate is residual."
+      ],
+      "paperClaimSha256": "0a160097a3f10bcdb500e80b97e8fe3966c21d58f85def09b16ef6a26fadf757",
+      "formalClaimSha256": "c818a6bd52302bce96184b851c23ebe5089bfda9d9b0f4d9f793ce94d83f714e",
+      "correspondenceSha256": "a30a20f19c8c8fe6194c53e85c2e976608205dc4386b8012a1e7349de06ff7c5",
+      "publicTheoremSha256": "1a37029eb3bee9fe3a4c296ee06c6576ec48141291fbd75adae855ad86b17916"
+    },
+    {
+      "id": "classifier_exhaustive",
+      "leanTheorem": "HodgeDualSieve.classifier_exhaustive",
+      "publicTheorem": "HodgeDualSieve.Semantics.classifier_exhaustive_locked",
+      "paperLabel": "thm:exhaustive",
+      "quotes": [
+        "Every candidate class of a residual candidate system is verified, falsified, or residual."
+      ],
+      "paperClaimSha256": "40cba6cb576dacf4d9b38d01b0c6958dc64a84bcc56892232d493200b32fa42e",
+      "formalClaimSha256": "c82375609da2d9c8a18172df8be7669ff85dee8acdd95f62ead141bd15432f10",
+      "correspondenceSha256": "ebc146b32f2104e3e07502ca03ac602db8eda505d3c900e7c53f44dff6bc37e8",
+      "publicTheoremSha256": "f142a5277e78b3c3ffa335f87ae7fd0e9d06d94ca8043388dba6b11382427a68"
+    },
+    {
+      "id": "classifier_partition",
+      "leanTheorem": "HodgeDualSieve.classifier_partition",
+      "publicTheorem": "HodgeDualSieve.Semantics.classifier_partition_locked",
+      "paperLabel": "thm:partition",
+      "quotes": [
+        "Every candidate class is certified by Sieve~A, falsified by Sieve~B, or lands in the irreducible residual class, and exactly one of these three alternatives holds."
+      ],
+      "paperClaimSha256": "9ed0fc41aa0c14a22c028dd56b147c05d3b574f5a9fbb3a08cbbd17545bdcf8d",
+      "formalClaimSha256": "3bff2a1d4173161d3f723aac4856b16bc9058a47ffca3a519aec2f60d8f864d0",
+      "correspondenceSha256": "e9f9fc9dc8ebfd7c56d838af0f5c112072ee217aa80367134b0c1792ffae8ac6",
+      "publicTheoremSha256": "8ea052a11e03ec38ea913d34b4d2471c749fe57191e10116ee811354f97320f1"
+    },
+    {
+      "id": "verified_algebraic",
+      "leanTheorem": "HodgeDualSieve.verified_algebraic",
+      "publicTheorem": "HodgeDualSieve.Semantics.verified_algebraic_locked",
+      "paperLabel": "thm:va",
+      "quotes": [
+        "Every verified candidate class is algebraic."
+      ],
+      "paperClaimSha256": "62e01e97b846c4823ffdc33282df90a1c2d7941f5bea8a5cfd60e01d08289381",
+      "formalClaimSha256": "00e5d65a77ce99e49f48c0ae52d7fe8cf11fbece9bfbd71b2b193b80cc8bf874",
+      "correspondenceSha256": "5336a85a221324c1f24f80ae8896cb888ea211d9a56e589c20fc2d8ce639603d",
+      "publicTheoremSha256": "b558d3078754d23aeba66a27dd6429a0a7d78cc77b31965b1a90067a4f3f060e"
+    },
+    {
+      "id": "falsified_not_algebraic",
+      "leanTheorem": "HodgeDualSieve.falsified_not_algebraic",
+      "publicTheorem": "HodgeDualSieve.Semantics.falsified_not_algebraic_locked",
+      "paperLabel": "thm:fna",
+      "quotes": [
+        "Every falsified candidate class is non-algebraic."
+      ],
+      "paperClaimSha256": "d0e0a2cfedae9baa2c3a6a23ab404e508785f26a1fefe4272d351e0e4bd7fea1",
+      "formalClaimSha256": "cdcaea44d02e32ed1381af8017b3de59443dbcc620314f08a30e95d1bf2c9f81",
+      "correspondenceSha256": "f7becdf7a6111094f5f32c20339e10caa9022552a08498bf8832a1a3e139775d",
+      "publicTheoremSha256": "ca05797b2249e57755072b55359e93d901500aa205b4f43395800e091035de74"
+    },
+    {
+      "id": "nonalgebraic_falsified_or_residual",
+      "leanTheorem": "HodgeDualSieve.nonalgebraic_falsified_or_residual",
+      "publicTheorem": "HodgeDualSieve.Semantics.nonalgebraic_falsified_or_residual_locked",
+      "paperLabel": "thm:nfr",
+      "quotes": [
+        "Every non-algebraic candidate class is falsified or residual."
+      ],
+      "paperClaimSha256": "322904a2c2f50a0715ba4e8d1dd43c9b488ecee7b0cd39264cbd21b461ab70f1",
+      "formalClaimSha256": "4369b9ac0d5d0fdfbb2180607cf8e474af7b3f703d33225c18e3404594846969",
+      "correspondenceSha256": "c85d52d673c258429dca03732b567686442dc19abe96d91d1bfe4b656effe54c",
+      "publicTheoremSha256": "db2bdaae9a2fe201c178d755529a8c291f7768469d3d7af8350f2a1cb686c4a4"
+    },
+    {
+      "id": "nonalgebraic_unobstructed_residual",
+      "leanTheorem": "HodgeDualSieve.nonalgebraic_unobstructed_residual",
+      "publicTheorem": "HodgeDualSieve.Semantics.nonalgebraic_unobstructed_residual_locked",
+      "paperLabel": "thm:nur",
+      "quotes": [
+        "Every non-algebraic candidate class that is not obstructed by Sieve~B lies in the irreducible residual class."
+      ],
+      "paperClaimSha256": "ed15df7f9dd29469252c1cec3160689bc77f55e47348cb1d2f1fef007eefa9a6",
+      "formalClaimSha256": "4ed52df57f7be851ee7b12204bf0cf591fa51eb2cd307293e14c342774dc4887",
+      "correspondenceSha256": "8eb225e898fbb1ce75d3cfe8c04e1781aa7eb7e6cfab06e1d9c4370826f02290",
+      "publicTheoremSha256": "0256b001302015e9ce120e82371f3860ee79beea7ff37989bcf3146ef09e2016"
+    },
+    {
+      "id": "algebraic_of_residual_empty",
+      "leanTheorem": "HodgeDualSieve.algebraic_of_residual_empty",
+      "publicTheorem": "HodgeDualSieve.Semantics.algebraic_of_residual_empty_locked",
+      "paperLabel": "thm:empty",
+      "quotes": [
+        "If the irreducible residual class is empty and Sieve~B obstructs no candidate class, then every candidate class is algebraic."
+      ],
+      "paperClaimSha256": "fd7610850683567594e1c5bb02f9ab5008cc335e4188998f8b8cc4224a87bfe3",
+      "formalClaimSha256": "2190b45a65f3e9cf7e66db8d2ebff701b7f3bcee7af60941fc8051bdf85ee359",
+      "correspondenceSha256": "858544787c70d55b63e6c06fcf09cb0b7c13a6ce6ff9969b91e43562fba1c9ec",
+      "publicTheoremSha256": "a00b958b0a4aea86452ad8a6ae0900e2015b6c8852eeccb77d9ac2e89e6d57de"
+    },
+    {
+      "id": "coarseGraining_soundness",
+      "leanTheorem": "HodgeDualSieve.coarseGraining_soundness",
+      "publicTheorem": "HodgeDualSieve.Semantics.coarseGraining_soundness_locked",
+      "paperLabel": "thm:cgs",
+      "quotes": [
+        "Let $\\pi$ be a coarse-graining and let $\\alpha$ be a fine candidate class. If the coarse-graining projection sieve accepts $\\alpha$, then $\\alpha$ is algebraic."
+      ],
+      "paperClaimSha256": "5a5b991a45fad4f56f6eb7664ee9c875ba9bfce3a88bd52f561786a66d378997",
+      "formalClaimSha256": "7f0f26f7096dc0e90c401292d5e8561f11a6b229e76239987ab28eb28e1bad2a",
+      "correspondenceSha256": "436c7c31711c6ae4df5eb4de90d900b7e431cd112a8cb93a9d2ee27e97bb3c81",
+      "publicTheoremSha256": "f9f654b59d2cf3d7bfd6427d5732e92bbaa84060a5a1682674e9056a190b072b"
+    },
+    {
+      "id": "coarseGraining_witness_invariant",
+      "leanTheorem": "HodgeDualSieve.coarseGraining_witness_invariant",
+      "publicTheorem": "HodgeDualSieve.Semantics.coarseGraining_witness_invariant_locked",
+      "paperLabel": "thm:cgw",
+      "quotes": [
+        "Let $\\pi$ be a coarse-graining and let $\\alpha$ be a fine candidate class. If the fine Sieve~A accepts $\\alpha$, then the coarse-graining projection sieve accepts $\\alpha$."
+      ],
+      "paperClaimSha256": "95f6714371f2343410d789372d6e80545f8725c7a33e7bd7407760a8918e362c",
+      "formalClaimSha256": "8117e6ef12d473fbbe3e2ad7559dcdcd87e86a654f141e438d199c4bb2a79bc6",
+      "correspondenceSha256": "23e44851d48da647e2bf53c712dac8ff58e68c2f163cb461c41f74afd2e7e292",
+      "publicTheoremSha256": "244aa5fb3caecd073d0ed8dcc05fc4bb4fe95b3cd39ad7eedb82d9896b1ede3a"
+    },
+    {
+      "id": "coarseGraining_verified_mono",
+      "leanTheorem": "HodgeDualSieve.coarseGraining_verified_mono",
+      "publicTheorem": "HodgeDualSieve.Semantics.coarseGraining_verified_mono_locked",
+      "paperLabel": "thm:cgvm",
+      "quotes": [
+        "Let $\\pi$ be a coarse-graining. Every candidate class verified in the fine system is verified in the refinement of the fine system by $\\pi$."
+      ],
+      "paperClaimSha256": "0a244a6b79d6267282c1993b538aeef58ee569680c499370845a8e0385bdfc15",
+      "formalClaimSha256": "a0f6aa2c1c727dbe221572c3298792b6c8f59590df0bcb9ddb1d25c4a539d268",
+      "correspondenceSha256": "39298cee1133c789e62f877921e1368c1c45fe197f878bab6a273eec323418da",
+      "publicTheoremSha256": "a6874a0f25c2072a4e626331c20d2ba81415116105e8744488ba0d337856000c"
+    },
+    {
+      "id": "coarseGraining_residual_mono",
+      "leanTheorem": "HodgeDualSieve.coarseGraining_residual_mono",
+      "publicTheorem": "HodgeDualSieve.Semantics.coarseGraining_residual_mono_locked",
+      "paperLabel": "thm:cgrm",
+      "quotes": [
+        "Let $\\pi$ be a coarse-graining. Every candidate class that is residual in the refinement of the fine system by $\\pi$ is residual in the fine system."
+      ],
+      "paperClaimSha256": "1af1af1cbd10cfe127ed16f788b5c064a7fba00813f32bc4ce5caaef7dddc536",
+      "formalClaimSha256": "a5499c4e0b1bc1e0a32b37cf0122dbd6e9078cd40f797e40639daeb81143c8c8",
+      "correspondenceSha256": "c8206787d118af6cfd249ac6f61783eb9ca98beadc038af5e1cfe2f3e5776bb2",
+      "publicTheoremSha256": "bfa576ba47866e885065708dc299649e8a47fd45298da6196779e4f286de7983"
+    },
+    {
+      "id": "coarseGraining_falsified_mono",
+      "leanTheorem": "HodgeDualSieve.coarseGraining_falsified_mono",
+      "publicTheorem": "HodgeDualSieve.Semantics.coarseGraining_falsified_mono_locked",
+      "paperLabel": "thm:cgfm",
+      "quotes": [
+        "Let $\\pi$ be a coarse-graining. Every candidate class that is falsified in the refinement of the fine system by $\\pi$ is falsified in the fine system."
+      ],
+      "paperClaimSha256": "778ae6c0079bdcffdec1fe6877fe5618108c4232574ed4a4ddce3dae66af48c8",
+      "formalClaimSha256": "534c0ad459279b59b1bcdcd1c48b016fa5747352fe384186cb07b088b5c51e41",
+      "correspondenceSha256": "6eaa1733aa49701f577773fd3d869516af69031346980d7fcc668a24a5d10a96",
+      "publicTheoremSha256": "6da608fe0742ecb3b40f8352439443c45d90c647131cc11364319dca89521c58"
+    },
+    {
+      "id": "coarseGraining_verdict_invariant",
+      "leanTheorem": "HodgeDualSieve.coarseGraining_verdict_invariant",
+      "publicTheorem": "HodgeDualSieve.Semantics.coarseGraining_verdict_invariant_locked",
+      "paperLabel": "thm:cgvi",
+      "quotes": [
+        "Let $\\pi$ be a coarse-graining and let $\\alpha$ be a fine candidate class. If the fine Sieve~A accepts $\\alpha$, then the classifier of the refinement by $\\pi$ returns verified on $\\alpha$, and $\\alpha$ is algebraic."
+      ],
+      "paperClaimSha256": "6f7ac98692aafc869c4418447db0f81d1834185d5446c8ad0b5db99c9ff84538",
+      "formalClaimSha256": "8c3f2e9928723dc80a899813f6c19031cda442b8f37ad72edda7c908f6c4ff15",
+      "correspondenceSha256": "68498ae0c36b54fd08249aa4d16d7fe29ca2143761b5cc8361f7589091bde12f",
+      "publicTheoremSha256": "631eac64068dd13ef0d5715cad14ea80ff28bd98381dc207883abede9c294993"
+    },
+    {
+      "id": "coarseGraining_refine_verified_algebraic",
+      "leanTheorem": "HodgeDualSieve.coarseGraining_refine_verified_algebraic",
+      "publicTheorem": "HodgeDualSieve.Semantics.coarseGraining_refine_verified_algebraic_locked",
+      "paperLabel": "thm:cgrv",
+      "quotes": [
+        "Let $\\pi$ be a coarse-graining. Every candidate class verified in the refinement by $\\pi$ is algebraic."
+      ],
+      "paperClaimSha256": "c8eb8f78b2685cd887b084dc83519899a3ad11d6e6e6ddaa48e65e67f03335d0",
+      "formalClaimSha256": "f416ed4a455801f22f7cc29aff79a8ec5b58fe3c935cd97f3d5faad1e4d45bda",
+      "correspondenceSha256": "0b6b7ee10b9c9756c67f7ce1c55676fe83a0d80df5fa2141771f1da72eb8adef",
+      "publicTheoremSha256": "d4f084ffb90d93c5d8913c5617f37417b2d3baf77fc22fede5165fc2d3e6f277"
+    },
+    {
+      "id": "filtration_verified_mono",
+      "leanTheorem": "HodgeDualSieve.filtration_verified_mono",
+      "publicTheorem": "HodgeDualSieve.Semantics.filtration_verified_mono_locked",
+      "paperLabel": "thm:fvm",
+      "quotes": [
+        "Let $F$ be a certificate filtration and let $m \\le n$. Every candidate class verified at stage $m$ is verified at stage $n$."
+      ],
+      "paperClaimSha256": "acd6c64eee35c9ed2ef9b4c55ff58f15bff48422bcc3f7cca59322a5e4e188f1",
+      "formalClaimSha256": "3a63d85eb5376b08c3db515ef92e165ea55f7ad41e0339dcbc173d3e241d77a0",
+      "correspondenceSha256": "9c8e2ae67d2696b450deeb52f41dbd1ed480ec96a0089227eaa94c570a3e6589",
+      "publicTheoremSha256": "67dd0b60e263511ae7bf7caad6fa6fdc450447d0df64189919bb506192b32db5"
+    },
+    {
+      "id": "filtration_residual_antimono",
+      "leanTheorem": "HodgeDualSieve.filtration_residual_antimono",
+      "publicTheorem": "HodgeDualSieve.Semantics.filtration_residual_antimono_locked",
+      "paperLabel": "thm:fram",
+      "quotes": [
+        "Let $F$ be a certificate filtration and let $m \\le n$. Every candidate class that is residual at stage $n$ is residual at stage $m$."
+      ],
+      "paperClaimSha256": "405aa49c1de1209456f121b68fb26f5887cd7fc496ae89d32b4929c0d78070cc",
+      "formalClaimSha256": "1281b2bbe67edc67b8f8977e16a3112f65f4cbdeec55cd161a2bfdabce179727",
+      "correspondenceSha256": "c0b5b8bce0a143759209c4778bd872eb7195073237f9c0097e531f7f0dae21ce",
+      "publicTheoremSha256": "6dcd36f9459934f7f896b39b658adb9a9e09993cf9d8a6b64eaab75930f0fb17"
+    },
+    {
+      "id": "filtration_falsified_antimono",
+      "leanTheorem": "HodgeDualSieve.filtration_falsified_antimono",
+      "publicTheorem": "HodgeDualSieve.Semantics.filtration_falsified_antimono_locked",
+      "paperLabel": "thm:ffam",
+      "quotes": [
+        "Let $F$ be a certificate filtration and let $m \\le n$. Every candidate class that is falsified at stage $n$ is falsified at stage $m$."
+      ],
+      "paperClaimSha256": "fc1cc8cc3895272fe173e27dfb17bfa7ef1e1c1a17ecf0a4cc2c659cd6fb0780",
+      "formalClaimSha256": "cd61f6405061d6179d90e3fcb1c9be183d4aa0de876965ba8f9927768d6fc5a0",
+      "correspondenceSha256": "b595ce6bebbe76985a21d34da99cda664b9b90b3f54faf363789870d1162569d",
+      "publicTheoremSha256": "d0f5b7ddca1cae8435515a2238c9250472c458ca936199e33581ea9234b8705c"
+    },
+    {
+      "id": "toy_zero_verified",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_zero_verified",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_zero_verified_locked",
+      "paperLabel": "prop:t0",
+      "quotes": [
+        "On the toy system, the classifier returns verified on candidate $0$."
+      ],
+      "paperClaimSha256": "8934eb253cea6d394af4ac0ee6a550242e60c13c50b04ee4da1c339082266f25",
+      "formalClaimSha256": "96d3ee3d05ee8f4000fe29306a2320b2f48f4d35e53801e235f8dc1134ab497c",
+      "correspondenceSha256": "5612de7557479aba281422d0e10a15439a703a0bf807be018d64f5c1dfeda828",
+      "publicTheoremSha256": "07b5d5216d31f74f73009a5883d793fcd6e56c8747500fe460dcbbfe51a639a6"
+    },
+    {
+      "id": "toy_four_falsified",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_four_falsified",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_four_falsified_locked",
+      "paperLabel": "prop:t4",
+      "quotes": [
+        "On the toy system, the classifier returns falsified on candidate $4$."
+      ],
+      "paperClaimSha256": "841e94f0fd140043bbd0fbac1e2943d71ad972ba7558f962c7ec99941ed2189e",
+      "formalClaimSha256": "8dba9368eac1de5dc9a3c42fb839ef5f0335de66590e853cc49563720c63cbbb",
+      "correspondenceSha256": "9df4a771dcad337268cbef68f3fa2bff6b35a2dfb5973fe349be751719c25a54",
+      "publicTheoremSha256": "01d136e7b043f014633527c018bd4dbbf40def5f531d037920d81663e3849f13"
+    },
+    {
+      "id": "toy_three_residual",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_three_residual",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_three_residual_locked",
+      "paperLabel": "prop:t3",
+      "quotes": [
+        "On the toy system, the classifier returns residual on candidate $3$, which is algebraic."
+      ],
+      "paperClaimSha256": "9b4289034f67c23b176384ed58989b0d7940dd6e28f180579d7f622679944418",
+      "formalClaimSha256": "4d2663c3f48186e145763ea6304ad3cdad59b757693fac83984cdcaf4493fb80",
+      "correspondenceSha256": "3b4370e1deaa927148fa8b64f18c2575575c41efbd2d1e3a2f47ebdf06419172",
+      "publicTheoremSha256": "00773c7f35d3a5336b3dcf2a14e260b0c67b1b6667c1c8a409de355f7af4792e"
+    },
+    {
+      "id": "toy_five_residual",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_five_residual",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_five_residual_locked",
+      "paperLabel": "prop:t5",
+      "quotes": [
+        "On the toy system, the classifier returns residual on candidate $5$, which is not algebraic."
+      ],
+      "paperClaimSha256": "6639ffe58e25bcab835a606824b66cc4afaad61401013d4fc78c17383c9e4cd3",
+      "formalClaimSha256": "e75d7daff9cafd5aef738cb968cb0a4585a698cec612ac9cef9c3c3b94619ac1",
+      "correspondenceSha256": "29b54a4a3bd22864165f9af13dfa5bbc80d382755d020963e5822f27af49abe5",
+      "publicTheoremSha256": "801cc10a81c7df60ffe6cd9c3b492ebaa575825574c0c922aa60913ba12d45a4"
+    },
+    {
+      "id": "toy_all_verdicts_attained",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_all_verdicts_attained",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_all_verdicts_attained_locked",
+      "paperLabel": "prop:tall",
+      "quotes": [
+        "On the toy system, each of the three verdicts verified, falsified and residual is attained."
+      ],
+      "paperClaimSha256": "fe14ee2e0efadd16baaef7e2de008ff5c285558f7fb1b2c1762fab5d11462cbd",
+      "formalClaimSha256": "a8a9712df0cb611a111d0a9a610fd80c51912da7626a2b1da0f5eb7136c74100",
+      "correspondenceSha256": "9e6ba753edc4d7845255bedfdaff2f22561c723a7ecdb79f652cc6812f141301",
+      "publicTheoremSha256": "7a0733746a43f0a9d2108bc728512291973218f4cf082042bade4fb1e7f4f970"
+    },
+    {
+      "id": "toy_refine_strict",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_refine_strict",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_refine_strict_locked",
+      "paperLabel": "prop:strict",
+      "quotes": [
+        "Candidate $3$ is residual on the toy system and verified in the refinement of the toy system by the coarse-graining; adjoining the projection sieve strictly enlarges the verified ledger."
+      ],
+      "paperClaimSha256": "a17bafa62453c8a57095bd2cf7924698c9ef8ccc1f54a54b8f6e7a0e3dad7a61",
+      "formalClaimSha256": "5fbd0d2ec9a51794d1428110598f577641c1816bea05f25c3fe235a3705dcee3",
+      "correspondenceSha256": "d362fa2def8e57796410a73eb7640d98ccc2a9d93ec456fca5f8697e7d921c50",
+      "publicTheoremSha256": "3b28d08246b0d085ded995d0679f7b6dbc61a80ecc73c94a2c0920b5c12c725f"
+    },
+    {
+      "id": "toy_five_residual_after_refine",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_five_residual_after_refine",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_five_residual_after_refine_locked",
+      "paperLabel": "prop:t5r",
+      "quotes": [
+        "Candidate $5$ is residual in the refinement of the toy system by the coarse-graining."
+      ],
+      "paperClaimSha256": "ffa660b3acebeef1b3c4d64ab235895acf53bc41d97f58669a4a3356a4f39961",
+      "formalClaimSha256": "1cfbdf7c4ea3ed9768c51d4ef9a47b5ab21d746f2d9e48df12935463fc456545",
+      "correspondenceSha256": "6152fdc5105ef91533d38202b4920a988652925ec8550cca8bc090e62a7eb494",
+      "publicTheoremSha256": "d8bafddfd391f090ca2a042d3e4b0ca46d9e1b34b3f70fb76b1610e9b759bd7f"
+    },
+    {
+      "id": "toy_filtration_stage_zero_residual",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_filtration_stage_zero_residual",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_filtration_stage_zero_residual_locked",
+      "paperLabel": "prop:f0",
+      "quotes": [
+        "At stage $0$ of the toy filtration, the classifier returns residual on candidate $0$."
+      ],
+      "paperClaimSha256": "ac397bc6e98d40d28b1e89a66face014d3614aac0335a2aa6441f3c0b295307f",
+      "formalClaimSha256": "b25f500979378387a68be844098ca9473dfdbd9aa7cc6d424c57548a49fda399",
+      "correspondenceSha256": "0b4ae0c8316d296807379bb3a241b66e9666fb76fefd85a89c586a63b6f36d1e",
+      "publicTheoremSha256": "96f77e48d7635ce13c59b82e89fe60d670307ee4c5db848948991e0781d66762"
+    },
+    {
+      "id": "toy_filtration_stage_one_verified",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_filtration_stage_one_verified",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_filtration_stage_one_verified_locked",
+      "paperLabel": "prop:f1",
+      "quotes": [
+        "At stage $1$ of the toy filtration, the classifier returns verified on candidate $0$."
+      ],
+      "paperClaimSha256": "689a03f31e9bb010a06e30a04b089cd4b5ef63dc89dfcb97b61ddf1f4f7a2113",
+      "formalClaimSha256": "9d727184d8a836e10c352dd51aff5357a9ed940464432bfac96e2f425dfa5bf4",
+      "correspondenceSha256": "aa84b7e82ef2b02849b907df44090ebdf61556f76b339a86f5528f87a148eab3",
+      "publicTheoremSha256": "561f0925111d480e9a88df373fb9bd8531e8e0189c2e6adc339eab0592a240e7"
+    },
+    {
+      "id": "toy_filtration_stage_two_verified",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_filtration_stage_two_verified",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_filtration_stage_two_verified_locked",
+      "paperLabel": "prop:f2",
+      "quotes": [
+        "At stage $2$ of the toy filtration, the classifier returns verified on candidate $2$."
+      ],
+      "paperClaimSha256": "013f38400376dd1a284df82f12b12085b1f13c99b191e2520e141b2553985834",
+      "formalClaimSha256": "008c29d68eba76b0060ce5aaf0715b626afc7a8d255727a8e20fc776b1c6c08c",
+      "correspondenceSha256": "7ce62924fe2cd700487928e15809830043b0b5be0854b2b884753f5be01d1332",
+      "publicTheoremSha256": "74bc562447e92e66b8caa47a5ac40ba3b652dd75502805107fd66b106618a0aa"
+    },
+    {
+      "id": "toy_filtration_four_falsified",
+      "leanTheorem": "HodgeDualSieve.Instances.toy_filtration_four_falsified",
+      "publicTheorem": "HodgeDualSieve.Semantics.toy_filtration_four_falsified_locked",
+      "paperLabel": "prop:f4",
+      "quotes": [
+        "At every stage of the toy filtration, the classifier returns falsified on candidate $4$."
+      ],
+      "paperClaimSha256": "ff0b7830e50cee42761ea5887f908168973ba7d2fa3cb42cc89090703c5dee48",
+      "formalClaimSha256": "41e2d2aed162324a1cc2654a284ee0acf076f9e98051d5e75f750f29b94e091c",
+      "correspondenceSha256": "228925539206a8b78bffcdab6940a2c3dea748d7a2ac87df4c820307f00985ff",
+      "publicTheoremSha256": "c61d57972073f8b5cf2f25e965d00c89d97edd0afa1f48403c35c5fcab9f9788"
+    }
+  ]
+}

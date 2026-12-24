@@ -4,6 +4,7 @@
 \usepackage{geometry}
 \geometry{margin=1in}
 \usepackage{hyperref}
+\emergencystretch=3em
 \usepackage{booktabs}
 \usepackage{enumitem}
 
@@ -11,26 +12,37 @@
 \newtheorem{definition}{Definition}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
 \newtheorem{remark}{Remark}
+
+\newcommand{\lean}[1]{\texttt{#1}}
 
 \title{A Dual-Sieve Operational Architecture for Hodge Class Verification and Falsification}
 \author{Benjamin Stanley Frohman\\
-ORCID: 0009-0006-7068-3718}
-\date{\today}
+Independent Researcher, Texas, United States\\
+ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
+\date{Version 1.0.0\\ 24 December 2026\\ DOI: \href{https://doi.org/10.5281/zenodo.25437286}{10.5281/zenodo.25437286}}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-We present a dual-sieve operational architecture for partitioning residual Hodge classes into constructively certified algebraic classes and an irreducible candidate core suitable for modus tollens falsification of the Hodge conjecture. Three constructive certificates---locality pruning, finite-order return, and coarse-graining projection---serve as sufficient conditions for algebraicity. The architecture is formalized with an explicit certificate for coarse-graining projections on hyperk\"ahler fourfolds of $K3^{[2]}$-type and is accompanied by a Lean formalization skeleton.
+We present a dual-sieve operational architecture for partitioning residual Hodge classes into constructively certified algebraic classes and an irreducible candidate core suitable for modus tollens falsification of the Hodge conjecture. Three constructive certificates---locality pruning, finite-order return, and coarse-graining projection---serve as sufficient conditions for algebraicity; they form Sieve~A, the constructive algebraicity-witness sieve. A second sieve, Sieve~B, collects obstruction arguments that exhibit non-algebraicity. The architecture is formalized in Lean~4 as an abstract residual candidate system carrying the soundness of both sieves. The Lean development proves soundness of Sieve~A and of Sieve~B, compatibility and mutual exclusivity of the two sieves, an exhaustive and exclusive three-way partition of the candidates into the verdicts \emph{verified}, \emph{falsified} and \emph{residual}, the localization of non-algebraic candidates in the falsified and residual classes, and the monotonicity and invariance of the classifier under coarse-graining and under monotone filtrations of certificates. Finite decidable instances, checked by the Lean kernel, show that all three verdicts are attained and that adjoining a coarse-graining projection sieve strictly enlarges the verified ledger. The results are statements about the classifier logic of the architecture for abstract candidate systems; they are not a proof or disproof of the Hodge conjecture, and the geometric certificates themselves are not formalized.
 \end{abstract}
 
+\noindent\textbf{Version 1.0.0} \quad 24 December 2026 \quad DOI: \href{https://doi.org/10.5281/zenodo.25437286}{10.5281/zenodo.25437286}\\
+Source and Lean development: \url{https://github.com/BenFrohman/Hodge-Dual-Sieve}
+
+\tableofcontents
+
 \section{Introduction}
-The Hodge conjecture \cite{Hodge1950,Deligne2000} asserts that every rational Hodge class on a smooth projective complex variety is a rational linear combination of classes of algebraic cycles. In the language of falsification \cite{Popper1959}, this is a universal claim. Computational irreducibility \cite{Wolfram2002,IsraeliGoldenfeld2004} suggests that no general shortcut exists for deciding algebraicity, yet pockets of superficial reducibility permit constructive certificates. The dual-sieve architecture exploits these pockets to produce monotonic progress on the positive side while isolating the unique locus in which a counterexample can reside.
+The Hodge conjecture \cite{Hodge1950,Deligne2000,Lewis1999} asserts that every rational Hodge class on a smooth projective complex variety is a rational linear combination of classes of algebraic cycles. Surveys of its status and of the known cases are given by Voisin \cite{Voisin2002,Voisin2014} and Shioda \cite{Shioda1979}, and integral variants are discussed by Koll\'ar \cite{Kollar1992}. In the language of falsification \cite{Popper1959}, the conjecture is a universal claim. Computational irreducibility \cite{Wolfram2002,IsraeliGoldenfeld2004} suggests that no general shortcut exists for deciding algebraicity, yet pockets of superficial reducibility permit constructive certificates. The dual-sieve architecture exploits these pockets to produce monotonic progress on the positive side while isolating the unique locus in which a counterexample can reside.
+
+The architecture has two sieves. Sieve~A is the constructive algebraicity-witness sieve: it accepts a residual class when at least one of the three constructive certificates applies, and every accepted class is algebraic. Sieve~B is the obstruction/falsification sieve: it accepts a residual class when an obstruction exhibits its non-algebraicity. The three-way Dual-Sieve classifier then labels each candidate \emph{verified} (accepted by Sieve~A), \emph{falsified} (rejected by Sieve~A and accepted by Sieve~B), or \emph{residual} (accepted by neither sieve).
 
 \section{Preliminaries}
-Let $X$ be a smooth projective complex variety. Write $H^{p,p}(X,\mathbb{Q})$ for the space of rational Hodge classes of type $(p,p)$. The residual module $R^p(X)$ is the quotient of $H^{p,p}(X,\mathbb{Q})$ by the subspace generated by divisor intersections and known tautological classes.
+Let $X$ be a smooth projective complex variety over $\mathbb{C}$; background on its Hodge theory is given in \cite{Voisin2002,GriffithsHarris1978,DeligneHodgeII1971,CattaniKaplanSchmid1986}. Write $H^{p,p}(X,\mathbb{Q})$ for the space of rational Hodge classes of type $(p,p)$. The residual module $R^p(X)$ is the quotient of $H^{p,p}(X,\mathbb{Q})$ by the subspace generated by divisor intersections and known tautological classes. Algebraic cycles and their cohomology classes are treated in \cite{Fulton1998}, correspondences in the sense of \cite[Chapter~16]{Fulton1998}, and cycle class maps in \cite{Deligne1982}. For background on K3 surfaces and their Hilbert schemes see \cite{Beauville1983,Huybrechts2016}, and for moduli of sheaves and Mukai flops see \cite{Mukai1984,Mukai1987,Yoshioka2001}. Recent progress on Hodge classes of Weil type is due to Markman \cite{Markman2025}, and the failure of the generalized Hodge conjecture for trivial reasons was observed by Grothendieck \cite{Grothendieck1969}.
 
 \section{The Three Certificates}
 \subsection{Certificate III: Coarse-Graining Projection on $K3^{[2]}$}
@@ -59,35 +71,204 @@ Certificates I (locality pruning) and II (finite-order return) are defined analo
 \end{enumerate}
 
 \section{Logical Soundness}
-Because each certificate is a sufficient condition for algebraicity, any non-algebraic Hodge class in the residual module must lie in $\mathcal{F}(X)$. Emptiness of $\mathcal{F}(X)$ constitutes a constructive proof for the given variety. Non-emptiness isolates candidates for independent obstruction arguments.
+Because each certificate is a sufficient condition for algebraicity, any non-algebraic Hodge class in the residual module must lie in $\mathcal{F}(X)$, unless it is already exhibited as non-algebraic by an obstruction. Emptiness of $\mathcal{F}(X)$ constitutes a constructive proof for the given variety once the classes obstructed by Sieve~B are accounted for. Non-emptiness isolates candidates for independent obstruction arguments. Section~\ref{sec:lean} makes this reasoning precise for abstract residual candidate systems and records the Lean theorems that check it.
+
+\section{The Lean formalization}\label{sec:lean}
+
+The Lean~4 development (Lean \lean{v4.22.0}) consists of the modules \lean{HodgeDualSieve.lean}, \lean{HodgeDualSieve/Core.lean}, \lean{HodgeDualSieve/Instances.lean} and the semantics lock \lean{HodgeDualSieve/Semantics.lean}. It is written in the Lean theorem prover \cite{Moura2021} and uses only the core library; the build configuration pins Mathlib \cite{Mathlib2020} at \lean{v4.22.0} through \lean{lake-manifest.json}.
+
+\subsection{Residual candidate systems}
+
+\begin{definition}[Residual candidate system]\label{def:system}
+A \emph{residual candidate system} on a type $C$ of candidate classes consists of three predicates on $C$: $\operatorname{algebraic}$, $\operatorname{witness}$ (Sieve~A, the constructive algebraicity-witness sieve) and $\operatorname{obstruction}$ (Sieve~B, the obstruction/falsification sieve), such that every witnessed candidate is algebraic and every obstructed candidate is non-algebraic. In Lean this is the structure \lean{HodgeDualSieve.ResidualSystem}.
+\end{definition}
+
+\begin{definition}[Compatibility]\label{def:compatible}
+Sieve~A and Sieve~B are \emph{compatible} if no candidate is both witnessed and obstructed (\lean{HodgeDualSieve.Compatible}).
+\end{definition}
+
+\begin{definition}[Three-way classifier]\label{def:classifier}
+For a residual candidate system $S$ and a candidate $\alpha$, the candidate is \emph{verified} if $S$ witnesses $\alpha$ (\lean{IsVerified}); \emph{falsified} if $S$ does not witness $\alpha$ and $S$ obstructs $\alpha$ (\lean{IsFalsified}); and \emph{residual} if $S$ neither witnesses nor obstructs $\alpha$ (\lean{IsResidual}). The classifier \lean{HodgeDualSieve.classify} returns the verdict \lean{Verdict.verified}, \lean{Verdict.falsified} or \lean{Verdict.residual}, and Theorems~\ref{thm:cv}, \ref{thm:cf} and \ref{thm:cr} identify each returned verdict with the corresponding predicate.
+\end{definition}
+
+\subsection{Soundness, compatibility and exclusivity}
+
+\begin{theorem}[\lean{HodgeDualSieve.sieveA\_soundness}]\label{thm:sieveA}
+Let $S$ be a residual candidate system and let $\alpha$ be a candidate class. If Sieve~A accepts $\alpha$, then $\alpha$ is algebraic.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.sieveB\_soundness}]\label{thm:sieveB}
+Let $S$ be a residual candidate system and let $\alpha$ be a candidate class. If Sieve~B obstructs $\alpha$, then $\alpha$ is not algebraic.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.sieveA\_sieveB\_compatible}]\label{thm:compat}
+In every residual candidate system, Sieve~A and Sieve~B are compatible: no candidate class is both accepted by Sieve~A and obstructed by Sieve~B.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.witness\_excludes\_obstruction}]\label{thm:excl}
+Let $S$ be a residual candidate system and let $\alpha$ be a candidate class. If Sieve~A accepts $\alpha$, then Sieve~B does not obstruct $\alpha$.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.no\_witness\_and\_obstruction}]\label{thm:noncontra}
+For every residual candidate system, there is no candidate class that is both accepted by Sieve~A and obstructed by Sieve~B.
+\end{theorem}
+
+\subsection{The three-way partition}
+
+\begin{theorem}[\lean{HodgeDualSieve.classify\_eq\_verified\_iff}]\label{thm:cv}
+The classifier returns verified on a candidate if and only if the candidate is verified.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.classify\_eq\_falsified\_iff}]\label{thm:cf}
+The classifier returns falsified on a candidate if and only if the candidate is falsified.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.classify\_eq\_residual\_iff}]\label{thm:cr}
+The classifier returns residual on a candidate if and only if the candidate is residual.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.classifier\_exhaustive}]\label{thm:exhaustive}
+Every candidate class of a residual candidate system is verified, falsified, or residual.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.classifier\_partition}]\label{thm:partition}
+Every candidate class is certified by Sieve~A, falsified by Sieve~B, or lands in the irreducible residual class, and exactly one of these three alternatives holds.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.verified\_algebraic}]\label{thm:va}
+Every verified candidate class is algebraic.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.falsified\_not\_algebraic}]\label{thm:fna}
+Every falsified candidate class is non-algebraic.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.nonalgebraic\_falsified\_or\_residual}]\label{thm:nfr}
+Every non-algebraic candidate class is falsified or residual.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.nonalgebraic\_unobstructed\_residual}]\label{thm:nur}
+Every non-algebraic candidate class that is not obstructed by Sieve~B lies in the irreducible residual class.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.algebraic\_of\_residual\_empty}]\label{thm:empty}
+If the irreducible residual class is empty and Sieve~B obstructs no candidate class, then every candidate class is algebraic.
+\end{theorem}
+
+\subsection{Coarse-graining}
+
+\begin{definition}[Coarse-graining]\label{def:cg}
+A \emph{coarse-graining} from a fine residual candidate system $S$ to a coarse residual candidate system $T$ is a map $\pi$ from fine candidates to coarse candidates such that algebraicity of $\pi(\alpha)$ implies algebraicity of $\alpha$, a fine Sieve~A witness of $\alpha$ pushes forward to a coarse Sieve~A witness of $\pi(\alpha)$, and a coarse Sieve~B obstruction of $\pi(\alpha)$ pulls back to a fine Sieve~B obstruction of $\alpha$ (\lean{HodgeDualSieve.CoarseGraining}). The \emph{projection sieve} accepts $\alpha$ when $T$ witnesses $\pi(\alpha)$ (\lean{CoarseGraining.accepts}). The \emph{refinement} of $S$ by $\pi$ is the residual candidate system with the same algebraicity and obstruction predicates whose Sieve~A accepts $\alpha$ when $S$ witnesses $\alpha$ or the projection sieve accepts $\alpha$ (\lean{CoarseGraining.refine}).
+\end{definition}
+
+\begin{theorem}[\lean{HodgeDualSieve.coarseGraining\_soundness}]\label{thm:cgs}
+Let $\pi$ be a coarse-graining and let $\alpha$ be a fine candidate class. If the coarse-graining projection sieve accepts $\alpha$, then $\alpha$ is algebraic.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.coarseGraining\_witness\_invariant}]\label{thm:cgw}
+Let $\pi$ be a coarse-graining and let $\alpha$ be a fine candidate class. If the fine Sieve~A accepts $\alpha$, then the coarse-graining projection sieve accepts $\alpha$.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.coarseGraining\_verified\_mono}]\label{thm:cgvm}
+Let $\pi$ be a coarse-graining. Every candidate class verified in the fine system is verified in the refinement of the fine system by $\pi$.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.coarseGraining\_residual\_mono}]\label{thm:cgrm}
+Let $\pi$ be a coarse-graining. Every candidate class that is residual in the refinement of the fine system by $\pi$ is residual in the fine system.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.coarseGraining\_falsified\_mono}]\label{thm:cgfm}
+Let $\pi$ be a coarse-graining. Every candidate class that is falsified in the refinement of the fine system by $\pi$ is falsified in the fine system.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.coarseGraining\_verdict\_invariant}]\label{thm:cgvi}
+Let $\pi$ be a coarse-graining and let $\alpha$ be a fine candidate class. If the fine Sieve~A accepts $\alpha$, then the classifier of the refinement by $\pi$ returns verified on $\alpha$, and $\alpha$ is algebraic.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.coarseGraining\_refine\_verified\_algebraic}]\label{thm:cgrv}
+Let $\pi$ be a coarse-graining. Every candidate class verified in the refinement by $\pi$ is algebraic.
+\end{theorem}
+
+\subsection{Certificate filtrations}
+
+\begin{definition}[Certificate filtration]\label{def:filt}
+A \emph{certificate filtration} on a type $C$ consists of an algebraicity predicate, an obstruction predicate, and stages $\operatorname{stage}_n$ ($n \in \mathbb{N}$) of Sieve~A such that every stage-$n$ witness is a stage-$(n+1)$ witness, every stage is sound, and every obstructed candidate is non-algebraic (\lean{HodgeDualSieve.CertificateFiltration}). The system at stage $n$ is \lean{CertificateFiltration.system}.
+\end{definition}
+
+\begin{theorem}[\lean{HodgeDualSieve.filtration\_verified\_mono}]\label{thm:fvm}
+Let $F$ be a certificate filtration and let $m \le n$. Every candidate class verified at stage $m$ is verified at stage $n$.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.filtration\_residual\_antimono}]\label{thm:fram}
+Let $F$ be a certificate filtration and let $m \le n$. Every candidate class that is residual at stage $n$ is residual at stage $m$.
+\end{theorem}
+
+\begin{theorem}[\lean{HodgeDualSieve.filtration\_falsified\_antimono}]\label{thm:ffam}
+Let $F$ be a certificate filtration and let $m \le n$. Every candidate class that is falsified at stage $n$ is falsified at stage $m$.
+\end{theorem}
+
+\subsection{Concrete instances}\label{sec:instances}
+
+The module \lean{HodgeDualSieve/Instances.lean} defines finite, decidable instances. They are finite combinatorial models of the classifier logic, not geometric models of Hodge classes on a variety.
+
+The toy system \lean{Instances.toySystem} has six candidate classes $0,\dots,5$. The candidates $0,1,2,3$ are algebraic and $4,5$ are not; Sieve~A witnesses $0,1,2$; Sieve~B obstructs $4$.
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_zero\_verified}]\label{prop:t0}
+On the toy system, the classifier returns verified on candidate $0$.
+\end{proposition}
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_four\_falsified}]\label{prop:t4}
+On the toy system, the classifier returns falsified on candidate $4$.
+\end{proposition}
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_three\_residual}]\label{prop:t3}
+On the toy system, the classifier returns residual on candidate $3$, which is algebraic.
+\end{proposition}
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_five\_residual}]\label{prop:t5}
+On the toy system, the classifier returns residual on candidate $5$, which is not algebraic.
+\end{proposition}
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_all\_verdicts\_attained}]\label{prop:tall}
+On the toy system, each of the three verdicts verified, falsified and residual is attained.
+\end{proposition}
+
+The coarse system \lean{Instances.coarseSystem} has four coarse candidates: $0,1$ are algebraic and witnessed, $2,3$ are not algebraic, and Sieve~B obstructs $2$. The coarse-graining \lean{Instances.toyCoarseGraining} sends $0,1,2,3$ to $0$, sends $4$ to $2$, and sends $5$ to $3$.
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_refine\_strict}]\label{prop:strict}
+Candidate $3$ is residual on the toy system and verified in the refinement of the toy system by the coarse-graining; adjoining the projection sieve strictly enlarges the verified ledger.
+\end{proposition}
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_five\_residual\_after\_refine}]\label{prop:t5r}
+Candidate $5$ is residual in the refinement of the toy system by the coarse-graining.
+\end{proposition}
+
+The filtration \lean{Instances.toyFiltration} has no witnesses at stage $0$, witnesses candidate $0$ at stage $1$, and witnesses candidates $0,1,2$ at every stage $n \ge 2$.
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_filtration\_stage\_zero\_residual}]\label{prop:f0}
+At stage $0$ of the toy filtration, the classifier returns residual on candidate $0$.
+\end{proposition}
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_filtration\_stage\_one\_verified}]\label{prop:f1}
+At stage $1$ of the toy filtration, the classifier returns verified on candidate $0$.
+\end{proposition}
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_filtration\_stage\_two\_verified}]\label{prop:f2}
+At stage $2$ of the toy filtration, the classifier returns verified on candidate $2$.
+\end{proposition}
+
+\begin{proposition}[\lean{HodgeDualSieve.Instances.toy\_filtration\_four\_falsified}]\label{prop:f4}
+At every stage of the toy filtration, the classifier returns falsified on candidate $4$.
+\end{proposition}
+
+\subsection{Verification}
+
+Every theorem and proposition listed above is checked by the Lean kernel. Continuous integration builds the library, scans all Lean sources for \lean{sorry}, \lean{admit}, \lean{native\_decide} and \lean{axiom} declarations, audits the axioms of every declaration with the \texttt{\char35 print axioms} command, replays every module of the library through Lean's kernel checker, and runs the Truth Gate, which checks the semantics lock \lean{truth-gate.lock.json} tying each listed statement to its transcription in \lean{HodgeDualSieve/Semantics.lean}. Every declaration depends only on the standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
 \section{Conclusion}
-The dual-sieve architecture converts an unbounded geometric search into a monotonic computational program. Positive certificates expand the verified ledger; the irreducible remainder is the sole locus for potential falsification. The accompanying Lean formalization provides a kernel-checked skeleton for the certificates and the remainder set.
+The dual-sieve architecture converts an unbounded geometric search into a monotonic computational program. Positive certificates expand the verified ledger; the irreducible remainder is the sole locus for potential falsification, together with the classes already falsified by Sieve~B. The accompanying Lean formalization kernel-checks the classifier logic of the architecture: soundness of both sieves, their compatibility, the exhaustive three-way partition, the localization of non-algebraicity, and monotonicity under coarse-graining and certificate filtrations. Formalizing the geometric content of Certificates~I--III for residual Hodge classes remains future work.
 
 \bibliographystyle{plain}
-\begin{thebibliography}{9}
-
-\bibitem{Hodge1950}
-W.~V.~D.~Hodge, The topological invariants of algebraic varieties, in \emph{Proceedings of the International Congress of Mathematicians}, Cambridge, Mass., 1950, vol.~1, pp.~182--192, American Mathematical Society, Providence, RI, 1952.
-
-\bibitem{Deligne2000}
-P.~Deligne, The Hodge conjecture, in \emph{The Millennium Prize Problems}, Clay Mathematics Institute / American Mathematical Society, 2000. (Clay problem description.)
-
-\bibitem{Popper1959}
-K.~R.~Popper, \emph{The Logic of Scientific Discovery}, Hutchinson, London, 1959.
-
-\bibitem{Wolfram2002}
-S.~Wolfram, \emph{A New Kind of Science}, Wolfram Media, 2002.
-
-\bibitem{IsraeliGoldenfeld2004}
-N.~Israeli and N.~Goldenfeld, Computational irreducibility and the predictability of complex physical systems, \emph{Physical Review Letters}, 92(7):074105, 2004.
-
-\bibitem{Voisin2014}
-C.~Voisin, \emph{Hodge Theory and Complex Algebraic Geometry I, II}, Cambridge University Press, 2002--2003; survey articles on the Hodge conjecture, 2010s.
-
-\bibitem{Beauville1983}
-A.~Beauville, Vari\'et\'es k\"ahleriennes dont la premi\`ere classe de Chern est nulle, \emph{J. Differential Geom.} 18 (1983), 755--782.
-
-\end{thebibliography}
+\bibliography{references}
 
 \end{document}

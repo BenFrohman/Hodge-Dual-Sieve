@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
 name: CI
 
 on:
@@ -11,8 +12,9 @@ permissions:
 
 jobs:
   lean:
-    name: Lean build, sorry scan and axiom audit
+    name: Lean build, sorry scan, axiom audit and kernel replay
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -23,10 +25,13 @@ jobs:
 
       - name: Show pinned toolchain and manifest
         run: |
-          cat lean-toolchain
-          elan toolchain install "$(cat lean-toolchain)"
-          lean --version
-          lake --version
+          mkdir -p ci-out
+          {
+            echo "commit: $(git rev-parse HEAD)"
+            echo "lean-toolchain: $(cat lean-toolchain)"
+            lean --version
+            lake --version
+          } | tee ci-out/environment.txt
           test -f lake-manifest.json
           cat lake-manifest.json
 
@@ -36,28 +41,63 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          lake build 2>&1 | tee build.log
-
-      - name: Report build job count
-        run: |
-          grep -E "Build completed successfully" build.log
-          grep -oE "\[[0-9]+/[0-9]+\]" build.log | tail -n 1
-
-      - name: Fail on sorry in the build log
-        run: |
-          if grep -nE "declaration uses .sorry.|sorryAx" build.log; then
-            echo "sorry detected in build log"; exit 1
+          lake build 2>&1 | tee ci-out/build.log
+          if grep -nE "declaration uses .sorry.|sorryAx|warning:" ci-out/build.log; then
+            echo "sorry or warning detected in build log"; exit 1
           fi
-          echo "BUILD LOG SCAN PASS: no sorry reported by the compiler"
+          echo "BUILD LOG SCAN PASS: no sorry and no warnings reported by the compiler"
 
       - name: Scan tracked Lean sources for sorry/admit/native_decide/axiom
-        run: python3 scripts/check_no_sorry.py
+        run: |
+          set -o pipefail
+          python3 scripts/check_no_sorry.py 2>&1 | tee ci-out/sorry-scan.txt
+
+      - name: Scan for Unit/True placeholders in the library
+        run: |
+          set -o pipefail
+          if grep -nE '(: *Unit\b|:= *Unit\b|:= *True\b|→ *True\b|\btrivial\b)' HodgeDualSieve.lean HodgeDualSieve/*.lean; then
+            echo "PLACEHOLDER SCAN FAIL"; exit 1
+          fi
+          echo "PLACEHOLDER SCAN PASS: no Unit/True placeholders or trivial proofs in the library" | tee -a ci-out/sorry-scan.txt
 
       - name: Axiom audit (standard axioms only)
         run: |
           set -o pipefail
-          lake env lean scripts/AxiomAudit.lean 2>&1 | tee axioms.txt
-          grep -q "AXIOM AUDIT PASS" axioms.txt
+          lake env lean scripts/AxiomAudit.lean 2>&1 | tee ci-out/axioms.txt
+          grep -q "AXIOM AUDIT PASS" ci-out/axioms.txt
+
+      - name: Kernel replay of every library module (lean4checker)
+        # lean4checker for the pinned toolchain, run once per module. Its Main.lean treats the
+        # argument as a module-name prefix; it is changed to an exact match so that each module is
+        # replayed exactly once, sequentially.
+        run: |
+          set -o pipefail
+          VER="$(sed 's/.*://' lean-toolchain | tr -d '[:space:]')"
+          git clone -q --depth 1 --branch "$VER" https://github.com/leanprover/lean4checker /tmp/lean4checker
+          sed -i 's/target\.isPrefixOf m/target == m/' /tmp/lean4checker/Main.lean
+          grep -q 'target == m' /tmp/lean4checker/Main.lean
+          (cd /tmp/lean4checker && lake build lean4checker)
+          echo "checker: lean4checker tag $VER ($(git -C /tmp/lean4checker rev-parse HEAD)), exact module match" > ci-out/leanchecker.txt
+          ls .lake/build/lib/lean/HodgeDualSieve/*.olean .lake/build/lib/lean/HodgeDualSieve.olean | sed 's#.*/lib/lean/##; s#\.olean$##; s#/#.#g' | sort > ci-out/modules.txt
+          cat ci-out/modules.txt
+          test "$(grep -c . ci-out/modules.txt)" -ge 4
+          while read -r m; do
+            [ -n "$m" ] || continue
+            if out=$(lake env /tmp/lean4checker/.lake/build/bin/lean4checker -v "$m" 2>&1); then
+              echo "$m: OK ($(echo "$out" | grep -c 'replaying') module replayed)"
+            else
+              echo "$m: FAILED"; echo "$out" | tail -20
+            fi
+          done < ci-out/modules.txt | tee -a ci-out/leanchecker.txt
+          if grep -q ': FAILED$' ci-out/leanchecker.txt; then exit 1; fi
+          echo "RESULT: $(grep -c ': OK (' ci-out/leanchecker.txt) of $(grep -c . ci-out/modules.txt) modules replayed through the kernel, 0 failures" | tee -a ci-out/leanchecker.txt
+          test "$(grep -c ': OK (' ci-out/leanchecker.txt)" -eq "$(grep -c . ci-out/modules.txt)"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-ci-logs
+          path: ci-out/
 
   paper:
     name: LaTeX paper build
@@ -71,13 +111,21 @@ jobs:
           root_file: dual_sieve_hodge.tex
           working_directory: paper
 
-      - name: Check PDF produced
+      - name: Check PDF produced, version and DOI
         run: |
           test -s paper/dual_sieve_hodge.pdf
           ls -l paper/dual_sieve_hodge.pdf
-          echo "LATEX BUILD PASS"
+          mkdir -p ci-out
+          cp paper/dual_sieve_hodge.pdf ci-out/dual_sieve_hodge.pdf
+          pdftotext paper/dual_sieve_hodge.pdf ci-out/dual_sieve_hodge.txt || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pdftotext paper/dual_sieve_hodge.pdf ci-out/dual_sieve_hodge.txt)
+          grep -q "Version 1.0.0" ci-out/dual_sieve_hodge.txt
+          grep -q "10.5281/zenodo.25437286" ci-out/dual_sieve_hodge.txt
+          grep -q "24 December 2026" ci-out/dual_sieve_hodge.txt
+          echo "LATEX BUILD PASS: PDF prints Version 1.0.0, 24 December 2026 and DOI 10.5281/zenodo.25437286"
 
       - uses: actions/upload-artifact@v4
         with:
           name: dual_sieve_hodge-pdf
-          path: paper/dual_sieve_hodge.pdf
+          path: |
+            ci-out/dual_sieve_hodge.pdf
+            ci-out/dual_sieve_hodge.txt

@@ -7,3 +7,4 @@ paper/*.log
 paper/*.out
 build.log
 axioms.txt
+.lake
