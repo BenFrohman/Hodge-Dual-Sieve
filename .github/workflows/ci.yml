@@ -75,6 +75,7 @@ jobs:
           VER="$(sed 's/.*://' lean-toolchain | tr -d '[:space:]')"
           LEANBIN="$(dirname "$(elan which lean)")"
           PREFIX="$(dirname "$LEANBIN")"
+          mkdir -p cert-out
           : > cert-out/lean4checker-stock.txt
           if [ -x "$PREFIX/bin/leanchecker" ]; then
             echo "checker: stock leanchecker shipped with $VER" | tee -a cert-out/lean4checker-stock.txt
@@ -134,6 +135,7 @@ jobs:
             check "$m" 2>&1 | tee -a cert-out/lean4checker-stock.txt
           done < cert-out/source-modules.txt
           python3 scripts/lean_replay_coverage.py . cert-out/lean4checker-stock.txt | tee cert-out/replay-coverage.txt
+          mkdir -p ci-out && cp -a cert-out/. ci-out/
 
 
       - uses: actions/upload-artifact@v4
